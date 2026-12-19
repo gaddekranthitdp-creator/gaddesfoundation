@@ -1,0 +1,21 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+
+# Dependencies
+node_modules
+
+# Next.js
+.next/
+out/
+
+# Local env & SQLite
+.env
+.env*.local
+prisma/dev.db
+prisma/dev.db-journal
+
+# Private uploads & backups
+storage/
+backup/

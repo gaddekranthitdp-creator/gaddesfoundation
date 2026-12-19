@@ -1,0 +1,62 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --gf-red: #B3261E;
+  --gf-red-hover: #8F1D17;
+  --gf-yellow: #F5B700;
+  --gf-yellow-hover: #D99E00;
+  --gf-bg: #FFFBF2;
+  --gf-surface: #FFFFFF;
+  --gf-ink: #1F1410;
+  --gf-muted: #6B5E57;
+  --gf-border: #EADFCB;
+  --gf-success: #2E7D32;
+  --gf-danger: #B3261E;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--gf-bg);
+    color: var(--gf-ink);
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+.btn-primary {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl bg-[#B3261E] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-all duration-150 hover:bg-[#8F1D17] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-40 min-h-[44px];
+}
+
+.btn-accent {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl bg-[#F5B700] px-4 py-2.5 text-sm font-semibold text-[#1F1410] shadow-sm transition-all duration-150 hover:bg-[#D99E00] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-40 min-h-[44px];
+}
+
+.btn-secondary {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl border border-[#EADFCB] bg-white px-4 py-2.5 text-sm font-medium text-[#1F1410] transition-all duration-150 hover:border-[#B3261E] hover:bg-[#FFFBF2] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-40 min-h-[44px];
+}
+
+.input-field {
+  @apply w-full rounded-xl border border-[#EADFCB] bg-white px-3.5 py-2.5 text-sm text-[#1F1410] placeholder-[#6B5E57] transition-all duration-150 focus:border-[#B3261E] focus:ring-2 focus:ring-[#F5B700]/30 focus:outline-none min-h-[44px];
+}
+
+.card {
+  @apply rounded-xl border border-[#EADFCB] bg-white shadow-[0_1px_3px_rgba(31,20,16,0.05)];
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  .print-clean {
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+}

@@ -1,0 +1,248 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String   @id @default(cuid())
+  name         String
+  email        String   @unique
+  passwordHash String
+  role         String   @default("OPERATOR") // MASTER | OPERATOR
+  active       Boolean  @default(true)
+  createdAt    DateTime @default(now())
+
+  beneficiaries        Beneficiary[]
+  references           Reference[]
+  stockMovements       StockMovement[]
+  distributions        Distribution[]
+  referralLetters      ReferralLetter[]
+  ttdBookings          TtdBooking[]
+  cmrfRecords          CmrfRecord[]
+  uploadedFiles        FileAsset[]
+  correctionsRequested CorrectionRequest[] @relation("RequestedBy")
+  correctionsResolved  CorrectionRequest[] @relation("ResolvedBy")
+  auditLogs            AuditLog[]
+}
+
+model FileAsset {
+  id           String   @id @default(cuid())
+  storedName   String   @unique
+  originalName String
+  mime         String
+  size         Int
+  uploadedById String
+  createdAt    DateTime @default(now())
+
+  uploadedBy      User             @relation(fields: [uploadedById], references: [id])
+  beneficiaryDocs Beneficiary[]
+  letterFiles     ReferralLetter[]
+  ttdFiles        TtdBooking[]
+  cmrfSentFiles   CmrfRecord[]     @relation("CmrfSentLetter")
+  cmrfRecFiles    CmrfRecord[]     @relation("CmrfReceivedLetter")
+}
+
+model Beneficiary {
+  id                 String    @id @default(cuid())
+  name               String?
+  fatherOrSpouseName String?
+  dob                String?
+  gender             String?
+  phone              String
+  address            String?
+  divisionNumber     String?
+  category           String? // PWD | BACKWARD_CLASS | OTHER
+  aadhaarNumber      String    @unique
+  voterIdNumber      String?
+  aadhaarDocId       String?
+  remarks            String?
+  createdById        String
+  createdAt          DateTime  @default(now())
+  deletedAt          DateTime?
+
+  createdBy       User             @relation(fields: [createdById], references: [id])
+  aadhaarDoc      FileAsset?       @relation(fields: [aadhaarDocId], references: [id])
+  distributions   Distribution[]
+  referralLetters ReferralLetter[]
+  ttdBookings     TtdBooking[]
+  cmrfRecords     CmrfRecord[]
+
+  @@index([phone])
+  @@index([name])
+}
+
+model Reference {
+  id          String   @id @default(cuid())
+  name        String?
+  phone       String?
+  relation    String?
+  address     String?
+  createdById String
+  createdAt   DateTime @default(now())
+
+  createdBy       User             @relation(fields: [createdById], references: [id])
+  referralLetters ReferralLetter[]
+  ttdBookings     TtdBooking[]
+
+  @@index([name])
+  @@index([phone])
+}
+
+model Item {
+  id           String   @id @default(cuid())
+  code         String   @unique
+  name         String
+  category     String   @default("General")
+  unit         String   @default("pcs")
+  description  String   @default("")
+  reorderLevel Int      @default(5)
+  isActive     Boolean  @default(true)
+  isFinancial  Boolean  @default(false)
+  createdAt    DateTime @default(now())
+
+  stockMovements    StockMovement[]
+  distributionItems DistributionItem[]
+}
+
+model StockMovement {
+  id                String   @id @default(cuid())
+  itemId            String
+  type              String // IN | OUT | ADJUSTMENT
+  quantity          Int
+  reason            String?
+  supplier          String?
+  refDistributionId String?
+  createdById       String
+  createdAt         DateTime @default(now())
+
+  item            Item          @relation(fields: [itemId], references: [id])
+  refDistribution Distribution? @relation(fields: [refDistributionId], references: [id])
+  createdBy       User          @relation(fields: [createdById], references: [id])
+}
+
+model Distribution {
+  id            String   @id @default(cuid())
+  receiptNo     String   @unique
+  beneficiaryId String?
+  notes         String?
+  createdById   String
+  createdAt     DateTime @default(now())
+
+  beneficiary    Beneficiary?       @relation(fields: [beneficiaryId], references: [id])
+  createdBy      User               @relation(fields: [createdById], references: [id])
+  items          DistributionItem[]
+  stockMovements StockMovement[]
+}
+
+model DistributionItem {
+  id             String  @id @default(cuid())
+  distributionId String
+  itemId         String
+  quantity       Int
+  amountPaise    Int?
+  note           String?
+
+  distribution Distribution @relation(fields: [distributionId], references: [id])
+  item         Item         @relation(fields: [itemId], references: [id])
+}
+
+model ReferralLetter {
+  id            String   @id @default(cuid())
+  letterNo      String   @unique
+  beneficiaryId String?
+  referenceId   String?
+  to            String?
+  fileId        String?
+  isLegacy      Boolean  @default(false)
+  issuedAt      DateTime @default(now())
+  issuedById    String
+
+  beneficiary Beneficiary? @relation(fields: [beneficiaryId], references: [id])
+  reference   Reference?   @relation(fields: [referenceId], references: [id])
+  file        FileAsset?   @relation(fields: [fileId], references: [id])
+  issuedBy    User         @relation(fields: [issuedById], references: [id])
+}
+
+model TtdBooking {
+  id            String   @id @default(cuid())
+  kind          String // BREAK | SUPRABHATAM
+  date          String // YYYY-MM-DD
+  beneficiaryId String?
+  referenceId   String?
+  fileId        String?
+  createdById   String
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  beneficiary Beneficiary? @relation(fields: [beneficiaryId], references: [id])
+  reference   Reference?   @relation(fields: [referenceId], references: [id])
+  file        FileAsset?   @relation(fields: [fileId], references: [id])
+  createdBy   User         @relation(fields: [createdById], references: [id])
+
+  @@unique([kind, date])
+}
+
+model CmrfRecord {
+  id                   String    @id @default(cuid())
+  beneficiaryId        String?
+  cmrfNumber           String?
+  chequeNumber         String?
+  type                 String? // R | FA
+  requestedAmount      Int? // paise
+  sanctionedAmount     Int? // paise
+  sentLetterFileId     String?
+  receivedLetterFileId String?
+  createdById          String
+  createdAt            DateTime  @default(now())
+  receivedAt           DateTime?
+  updatedAt            DateTime  @updatedAt
+
+  beneficiary        Beneficiary? @relation(fields: [beneficiaryId], references: [id])
+  sentLetterFile     FileAsset?   @relation("CmrfSentLetter", fields: [sentLetterFileId], references: [id])
+  receivedLetterFile FileAsset?   @relation("CmrfReceivedLetter", fields: [receivedLetterFileId], references: [id])
+  createdBy          User         @relation(fields: [createdById], references: [id])
+}
+
+model CorrectionRequest {
+  id            String   @id @default(cuid())
+  entityType    String
+  entityId      String
+  note          String
+  status        String   @default("PENDING") // PENDING | APPROVED | REJECTED
+  requestedById String
+  resolvedById  String?
+  createdAt     DateTime @default(now())
+
+  requestedBy User  @relation("RequestedBy", fields: [requestedById], references: [id])
+  resolvedBy  User? @relation("ResolvedBy", fields: [resolvedById], references: [id])
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  entity    String
+  entityId  String
+  action    String // EDIT | DELETE | REPLACE
+  changes   String // JSON array of { field, from, to }
+  actorId   String
+  actorRole String
+  createdAt DateTime @default(now())
+
+  actor User @relation(fields: [actorId], references: [id])
+
+  @@index([entity, createdAt])
+}
+
+model OrgSettings {
+  id               String   @id @default("default")
+  orgName          String   @default("Gaddes Foundation")
+  orgAddress       String   @default("14-2-88, Governorpet, Vijayawada, Krishna District, Andhra Pradesh 520002")
+  logoText         String   @default("Gaddes Foundation")
+  letterheadHeader String   @default("GADDES FOUNDATION")
+  letterheadSub    String   @default("Reg. No. 412/AP/2018 • Charitable Welfare & Relief Centre")
+  signatoryTitle   String   @default("Program Director")
+  updatedAt        DateTime @updatedAt
+}

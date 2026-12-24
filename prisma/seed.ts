@@ -134,6 +134,7 @@ async function main() {
     { code: "GF-07", name: "Financial Help", category: "Financial", unit: "₹", startStock: 0, reorderLevel: 0, isFinancial: true },
     { code: "GF-08", name: "Baddi Kottu", category: "Livelihood", unit: "pcs", startStock: 16, reorderLevel: 4, isFinancial: false },
     { code: "GF-09", name: "Others", category: "General", unit: "pcs", startStock: 25, reorderLevel: 5, isFinancial: false },
+    { code: "GF-10", name: "Sand", category: "General", unit: "load/tractor", startStock: 20, reorderLevel: 5, isFinancial: false },
   ];
 
   const itemsByName: Record<string, { id: string; code: string; name: string; isFinancial: boolean }> = {};
@@ -340,7 +341,7 @@ async function main() {
     });
   }
 
-  // 8. 8 Break Darshan & 8 Suprabhatam Darshan bookings (past & future, allowed weekdays only)
+  // 8. 8 Break Darshan & 8 Suphadam Darshan bookings (past & future, allowed weekdays only)
   async function seedTtd(kind: TtdKind, count: number, startOffset: number) {
     let seeded = 0;
     let offset = startOffset;
@@ -373,7 +374,7 @@ async function main() {
   }
 
   await seedTtd("BREAK", 8, -12);
-  await seedTtd("SUPRABHATAM", 8, -10);
+  await seedTtd("SUPHADAM", 8, -10);
 
   // 9. ~10 Structured AuditLog entries (Master edits/deletes)
   const auditSamples = [

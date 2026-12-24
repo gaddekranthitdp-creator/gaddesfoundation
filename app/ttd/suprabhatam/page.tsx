@@ -1,5 +1,5 @@
-import { TtdCalendarScreen } from "@/components/TtdCalendarScreen";
+import { redirect } from "next/navigation";
 
-export default function SuprabhatamDarshanPage() {
-  return <TtdCalendarScreen kind="SUPRABHATAM" />;
+export default function LegacySuphadamRedirect() {
+  redirect("/ttd/suphadam");
 }

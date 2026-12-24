@@ -27,6 +27,8 @@ export function formatCategory(cat: string): string {
       return "PwD";
     case "BACKWARD_CLASS":
       return "Backward Class";
+    case "OFFICE":
+      return "Office";
     case "OTHER":
       return "Other";
     default:

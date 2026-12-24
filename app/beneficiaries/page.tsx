@@ -10,13 +10,14 @@ import { formatCategory } from "@/lib/format";
 
 interface BeneficiaryRow {
   id: string;
-  name: string;
+  name: string | null;
   phone: string;
-  divisionNumber: string;
-  category: string;
+  divisionNumber: string | null;
+  category: string | null;
   maskedAadhaar: string;
   maskedVoterId: string;
   hasAadhaarDoc: boolean;
+  remarks: string | null;
   createdAt: string;
   _count: { distributions: number; referralLetters: number; ttdBookings: number };
 }
@@ -26,6 +27,8 @@ export default function BeneficiariesPage() {
   const [loading, setLoading] = useState(true);
   const [q, setQ] = useState("");
   const [category, setCategory] = useState("ALL");
+  const [division, setDivision] = useState("");
+  const [sort, setSort] = useState("newest");
   const [showAdd, setShowAdd] = useState(false);
 
   const [form, setForm] = useState({
@@ -37,6 +40,7 @@ export default function BeneficiariesPage() {
     address: "",
     divisionNumber: "",
     category: "PWD",
+    categoryOther: "",
     aadhaarNumber: "",
     voterIdNumber: "",
     remarks: "",
@@ -49,11 +53,20 @@ export default function BeneficiariesPage() {
   } | null>(null);
   const [saving, setSaving] = useState(false);
 
-  function loadList(search = q, cat = category) {
+  function loadList(
+    search = q,
+    cat = category,
+    div = division,
+    sortBy = sort
+  ) {
     setLoading(true);
-    fetch(
-      `/api/beneficiaries?q=${encodeURIComponent(search)}&category=${encodeURIComponent(cat)}`
-    )
+    const params = new URLSearchParams({
+      q: search,
+      category: cat,
+      division: div,
+      sort: sortBy,
+    });
+    fetch(`/api/beneficiaries?${params.toString()}`)
       .then((r) => r.json())
       .then((d) => {
         setList(d.beneficiaries || []);
@@ -70,13 +83,14 @@ export default function BeneficiariesPage() {
   }, []);
 
   useEffect(() => {
-    if (!q) {
-      loadList(q, category);
+    if (!q && !division) {
+      loadList(q, category, division, sort);
       return;
     }
-    const t = setTimeout(() => loadList(q, category), 150);
+    const t = setTimeout(() => loadList(q, category, division, sort), 150);
     return () => clearTimeout(t);
-  }, [q, category]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [q, category, division, sort]);
 
   async function handleAdd(e: React.FormEvent) {
     e.preventDefault();
@@ -112,6 +126,7 @@ export default function BeneficiariesPage() {
         address: "",
         divisionNumber: "",
         category: "PWD",
+        categoryOther: "",
         aadhaarNumber: "",
         voterIdNumber: "",
         remarks: "",
@@ -143,27 +158,55 @@ export default function BeneficiariesPage() {
             </button>
           </div>
 
-          <div className="flex flex-col sm:flex-row gap-3">
-            <div className="relative flex-1">
+          <div className="space-y-2.5">
+            <div className="relative">
               <Search className="absolute left-3.5 top-3.5 h-4 w-4 text-[#6B5E57]" />
               <input
                 type="text"
                 value={q}
                 onChange={(e) => setQ(e.target.value)}
-                placeholder="Search 12-digit Aadhaar, 10-digit phone, or name..."
+                placeholder="Search Aadhaar, phone, name, or division number..."
                 className="input-field !pl-10"
               />
             </div>
-            <select
-              value={category}
-              onChange={(e) => setCategory(e.target.value)}
-              className="input-field sm:w-48"
-            >
-              <option value="ALL">All Categories</option>
-              <option value="PWD">PwD</option>
-              <option value="BACKWARD_CLASS">Backward Class</option>
-              <option value="OTHER">Other</option>
-            </select>
+
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <select
+                value={category}
+                onChange={(e) => setCategory(e.target.value)}
+                className="input-field"
+                aria-label="Filter by category"
+              >
+                <option value="ALL">All Categories</option>
+                <option value="PWD">PwD</option>
+                <option value="BACKWARD_CLASS">Backward Class</option>
+                <option value="OFFICE">Office</option>
+                <option value="OTHER">Other</option>
+              </select>
+
+              <input
+                type="text"
+                value={division}
+                onChange={(e) => setDivision(e.target.value)}
+                placeholder="Division (e.g. 5 or 2-10)"
+                className="input-field"
+                aria-label="Filter by division number or range"
+              />
+
+              <select
+                value={sort}
+                onChange={(e) => setSort(e.target.value)}
+                className="input-field"
+                aria-label="Sort beneficiaries"
+              >
+                <option value="newest">Newest first</option>
+                <option value="oldest">Oldest first</option>
+                <option value="div_asc">Division low-high</option>
+                <option value="div_desc">Division high-low</option>
+                <option value="name_asc">Name A-Z</option>
+                <option value="name_desc">Name Z-A</option>
+              </select>
+            </div>
           </div>
 
           {loading ? (
@@ -221,6 +264,11 @@ export default function BeneficiariesPage() {
                           <span className="rounded-md bg-[#F5B700]/25 px-2 py-0.5 text-xs font-medium text-[#1F1410]">
                             {b.category ? formatCategory(b.category) : "—"}
                           </span>
+                          {b.category === "OTHER" && b.remarks && (
+                            <p className="text-[11px] text-[#6B5E57] mt-0.5 max-w-[180px] truncate">
+                              {b.remarks}
+                            </p>
+                          )}
                         </td>
                         <td className="px-4 py-3 text-right">
                           <Link
@@ -252,13 +300,18 @@ export default function BeneficiariesPage() {
                         {b.maskedAadhaar}
                       </span>
                       <span className="rounded-md bg-[#F5B700]/30 px-2 py-0.5 text-[11px] font-semibold text-[#1F1410]">
-                        {formatCategory(b.category)}
+                        {b.category ? formatCategory(b.category) : "—"}
                       </span>
                     </div>
-                    <p className="text-sm font-semibold">{b.name}</p>
+                    <p className="text-sm font-semibold">
+                      {b.name || "Unnamed"}
+                    </p>
+                    {b.category === "OTHER" && b.remarks && (
+                      <p className="text-xs text-[#6B5E57]">{b.remarks}</p>
+                    )}
                     <div className="flex items-center justify-between pt-1 text-xs text-[#6B5E57]">
                       <span>
-                        {b.phone} • Div {b.divisionNumber}
+                        {b.phone} • Div {b.divisionNumber || "—"}
                       </span>
                       <span className="font-medium text-[#B3261E]">
                         {b._count.distributions} dist • {b._count.referralLetters} ref
@@ -353,8 +406,19 @@ export default function BeneficiariesPage() {
                       <option value="">Category (Optional)</option>
                       <option value="PWD">PwD</option>
                       <option value="BACKWARD_CLASS">Backward Class</option>
+                      <option value="OFFICE">Office</option>
                       <option value="OTHER">Other</option>
                     </select>
+                    {form.category === "OTHER" && (
+                      <input
+                        placeholder="Specify category"
+                        value={form.categoryOther}
+                        onChange={(e) =>
+                          setForm({ ...form, categoryOther: e.target.value })
+                        }
+                        className="input-field sm:col-span-2"
+                      />
+                    )}
                     <input
                       placeholder="Voter ID (Optional, 6-15 chars)"
                       value={form.voterIdNumber}

@@ -101,11 +101,11 @@ export async function GET(req: Request) {
       id: `ttd-${t.id}`,
       type: "TTD",
       entity: "TtdBooking",
-      title: `TTD ${t.kind === "BREAK" ? "Break" : "Suprabhatam"} — ${t.beneficiary?.name || "Unnamed"}`,
+      title: `TTD ${t.kind === "BREAK" ? "Break" : "Suphadam"} — ${t.beneficiary?.name || "Unnamed"}`,
       detail: `Darshan: ${t.date} • Ref: ${t.reference?.name || "—"}`,
       actorName: t.createdBy.name,
       timestamp: t.createdAt.toISOString(),
-      href: t.kind === "BREAK" ? "/ttd/break" : "/ttd/suprabhatam",
+      href: t.kind === "BREAK" ? "/ttd/break" : "/ttd/suphadam",
       changes: null,
     })),
     ...auditLogs.map((a) => {

@@ -14,7 +14,7 @@ export async function GET(req: Request) {
   const month = searchParams.get("month");
 
   const where: Record<string, unknown> = {};
-  if (kind === "BREAK" || kind === "SUPRABHATAM") where.kind = kind;
+  if (kind === "BREAK" || kind === "SUPHADAM") where.kind = kind;
   if (month && /^\d{4}-\d{2}$/.test(month)) {
     where.date = { startsWith: month };
   }

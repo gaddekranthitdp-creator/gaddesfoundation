@@ -79,9 +79,10 @@ export const createBeneficiarySchema = z.object({
     .nullable()
     .transform((v) => (v && v.length > 0 ? v : null))
     .refine(
-      (v) => !v || ["PWD", "BACKWARD_CLASS", "OTHER"].includes(v),
+      (v) => !v || ["PWD", "BACKWARD_CLASS", "OFFICE", "OTHER"].includes(v),
       "Invalid category"
     ),
+  categoryOther: optStr(120),
   voterIdNumber: voterIdSchema,
   aadhaarDocId: optStr(100),
   remarks: optStr(500),
@@ -111,9 +112,10 @@ export const updateBeneficiarySchema = z.object({
     .nullable()
     .transform((v) => (v && v.length > 0 ? v : null))
     .refine(
-      (v) => !v || ["PWD", "BACKWARD_CLASS", "OTHER"].includes(v),
+      (v) => !v || ["PWD", "BACKWARD_CLASS", "OFFICE", "OTHER"].includes(v),
       "Invalid category"
     ),
+  categoryOther: optStr(120),
   voterIdNumber: voterIdSchema,
   aadhaarDocId: optStr(100),
   remarks: optStr(500),
@@ -171,7 +173,7 @@ export const createLetterSchema = z.object({
 
 export const updateLetterSchema = createLetterSchema;
 
-export const ttdKindSchema = z.enum(["BREAK", "SUPRABHATAM"]);
+export const ttdKindSchema = z.enum(["BREAK", "SUPHADAM"]);
 
 export const ttdBookingSchema = z.object({
   kind: ttdKindSchema,

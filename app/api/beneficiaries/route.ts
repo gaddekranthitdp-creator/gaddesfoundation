@@ -4,6 +4,36 @@ import { requireAuth } from "@/lib/auth";
 import { createBeneficiarySchema } from "@/lib/validators";
 import { maskAadhaar, maskVoterId, normalizePhone } from "@/lib/aadhaar";
 
+function parseDivisionNumber(div: string | null): number | null {
+  if (!div || !div.trim()) return null;
+  const m = div.trim().match(/\d+/);
+  return m ? Number(m[0]) : null;
+}
+
+function matchesDivisionFilter(div: string | null, filter: string): boolean {
+  const f = filter.trim();
+  if (!f) return true;
+  if (!div || !div.trim()) return false;
+
+  // Range format: e.g. "2-10" or "2 - 10"
+  const rangeMatch = f.match(/^(\d+)\s*-\s*(\d+)$/);
+  if (rangeMatch) {
+    const low = Number(rangeMatch[1]);
+    const high = Number(rangeMatch[2]);
+    const num = parseDivisionNumber(div);
+    if (num === null) return false;
+    return num >= Math.min(low, high) && num <= Math.max(low, high);
+  }
+
+  // Exact match (case-insensitive) or numeric equivalence for e.g. "05" vs "5"
+  if (div.trim().toLowerCase() === f.toLowerCase()) return true;
+  if (/^\d+$/.test(f)) {
+    const divTrim = div.trim();
+    if (/^\d+$/.test(divTrim) && Number(divTrim) === Number(f)) return true;
+  }
+  return false;
+}
+
 export async function GET(req: Request) {
   const auth = await requireAuth();
   if (auth.error) return auth.error;
@@ -11,6 +41,8 @@ export async function GET(req: Request) {
   const { searchParams } = new URL(req.url);
   const rawQ = (searchParams.get("q") || "").trim();
   const category = (searchParams.get("category") || "").trim();
+  const divisionFilter = (searchParams.get("division") || "").trim();
+  const sort = (searchParams.get("sort") || "newest").trim();
 
   const stripped = rawQ.replace(/[\s-]+/g, "");
   const isDigitsOnly = /^\d+$/.test(stripped);
@@ -53,23 +85,64 @@ export async function GET(req: Request) {
     ) {
       const normPhone = normalizePhone(rawQ);
       list = list.filter((b) => b.phone === normPhone);
-    } else if (isDigitsOnly && stripped.length >= 4) {
-      list = list.filter(
-        (b) =>
-          b.aadhaarNumber.startsWith(stripped) || b.phone.startsWith(stripped)
-      );
     } else {
       const qLower = rawQ.toLowerCase();
       const exact: typeof list = [];
       const partial: typeof list = [];
       for (const b of list) {
         const nameLower = (b.name || "").toLowerCase();
-        if (nameLower === qLower) exact.push(b);
-        else if (nameLower.includes(qLower)) partial.push(b);
+        const divLower = (b.divisionNumber || "").toLowerCase();
+        if (nameLower === qLower || divLower === qLower) {
+          exact.push(b);
+        } else if (
+          nameLower.includes(qLower) ||
+          divLower.includes(qLower) ||
+          (isDigitsOnly &&
+            stripped.length >= 4 &&
+            (b.aadhaarNumber.startsWith(stripped) ||
+              b.phone.startsWith(stripped)))
+        ) {
+          partial.push(b);
+        }
       }
       list = [...exact, ...partial];
     }
   }
+
+  if (divisionFilter) {
+    list = list.filter((b) =>
+      matchesDivisionFilter(b.divisionNumber, divisionFilter)
+    );
+  }
+
+  // Sort (blank division always sorts last for division sorts)
+  list.sort((a, b) => {
+    if (sort === "div_asc" || sort === "div_desc") {
+      const aDiv = (a.divisionNumber || "").trim();
+      const bDiv = (b.divisionNumber || "").trim();
+      if (!aDiv && !bDiv) return 0;
+      if (!aDiv) return 1;
+      if (!bDiv) return -1;
+      const cmp = aDiv.localeCompare(bDiv, undefined, {
+        numeric: true,
+        sensitivity: "base",
+      });
+      return sort === "div_asc" ? cmp : -cmp;
+    }
+    if (sort === "name_asc" || sort === "name_desc") {
+      const aName = (a.name || "").trim();
+      const bName = (b.name || "").trim();
+      if (!aName && !bName) return 0;
+      if (!aName) return 1;
+      if (!bName) return -1;
+      const cmp = aName.localeCompare(bName, undefined, { sensitivity: "base" });
+      return sort === "name_asc" ? cmp : -cmp;
+    }
+    if (sort === "oldest") {
+      return a.createdAt.getTime() - b.createdAt.getTime();
+    }
+    return b.createdAt.getTime() - a.createdAt.getTime();
+  });
 
   return NextResponse.json({
     beneficiaries: list.map((b) => ({
@@ -123,6 +196,12 @@ export async function POST(req: Request) {
       );
     }
 
+    let finalRemarks = data.remarks || null;
+    if (data.category === "OTHER" && data.categoryOther) {
+      const catNote = `Category: ${data.categoryOther}`;
+      finalRemarks = finalRemarks ? `${catNote} • ${finalRemarks}` : catNote;
+    }
+
     const ben = await prisma.beneficiary.create({
       data: {
         name: data.name,
@@ -136,7 +215,7 @@ export async function POST(req: Request) {
         aadhaarNumber: data.aadhaarNumber,
         voterIdNumber: data.voterIdNumber || null,
         aadhaarDocId: data.aadhaarDocId || null,
-        remarks: data.remarks || null,
+        remarks: finalRemarks,
         createdById: auth.user.id,
       },
     });
@@ -149,6 +228,7 @@ export async function POST(req: Request) {
           phone: ben.phone,
           divisionNumber: ben.divisionNumber,
           category: ben.category,
+          remarks: ben.remarks,
           maskedAadhaar: maskAadhaar(ben.aadhaarNumber),
           maskedVoterId: maskVoterId(ben.voterIdNumber),
           createdAt: ben.createdAt,

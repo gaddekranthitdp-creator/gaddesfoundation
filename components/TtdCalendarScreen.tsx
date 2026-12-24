@@ -201,7 +201,7 @@ export function TtdCalendarScreen({ kind }: { kind: TtdKind }) {
         return;
       }
       setSuccessMsg(
-        `Booked ${kind === "BREAK" ? "Break Darshan" : "Suprabhatam Darshan"} for ${formatDateOnlyDisplay(selectedFreeDate)}.`
+        `Booked ${kind === "BREAK" ? "Break Darshan" : "Suphadam Darshan"} for ${formatDateOnlyDisplay(selectedFreeDate)}.`
       );
       setSelectedFreeDate(null);
       loadAll();
@@ -286,7 +286,7 @@ export function TtdCalendarScreen({ kind }: { kind: TtdKind }) {
   }
 
   const titleText =
-    kind === "BREAK" ? "Break Darshan" : "Suprabhatam Darshan";
+    kind === "BREAK" ? "Break Darshan" : "Suphadam Darshan";
 
   return (
     <AppShell>

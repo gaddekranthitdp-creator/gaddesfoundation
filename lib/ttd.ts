@@ -1,4 +1,4 @@
-export type TtdKind = "BREAK" | "SUPRABHATAM";
+export type TtdKind = "BREAK" | "SUPHADAM";
 
 /**
  * Returns today's date in Asia/Kolkata as YYYY-MM-DD.
@@ -26,7 +26,7 @@ export function getWeekdayForDate(dateStr: string): number {
 
 /**
  * Break Darshan: Monday (1), Friday (5), Saturday (6) disabled.
- * Suprabhatam Darshan: Sunday (0), Friday (5), Saturday (6) disabled.
+ * Suphadam Darshan: Sunday (0), Friday (5), Saturday (6) disabled.
  */
 export function isDisabledWeekday(kind: TtdKind, dateStr: string): boolean {
   const day = getWeekdayForDate(dateStr);

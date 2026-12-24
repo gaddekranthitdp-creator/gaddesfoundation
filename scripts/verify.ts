@@ -21,8 +21,8 @@ async function run() {
   // 2026-12-21 is Monday, 2026-12-22 is Tuesday, 2026-12-20 is Sunday
   assert.equal(isDisabledWeekday("BREAK", "2026-12-21"), true); // Mon disabled
   assert.equal(isDisabledWeekday("BREAK", "2026-12-22"), false); // Tue open
-  assert.equal(isDisabledWeekday("SUPRABHATAM", "2026-12-20"), true); // Sun disabled
-  assert.equal(isDisabledWeekday("SUPRABHATAM", "2026-12-21"), false); // Mon open
+  assert.equal(isDisabledWeekday("SUPHADAM", "2026-12-20"), true); // Sun disabled
+  assert.equal(isDisabledWeekday("SUPHADAM", "2026-12-21"), false); // Mon open
 
   // 3. DB & Stock ledger checks
   const [users, beneficiaries, references, distributions, letters, ttd, audits] =
@@ -41,11 +41,11 @@ async function run() {
   assert.equal(references, 8, "Expected 8 seeded references");
   assert.equal(distributions, 20, "Expected 20 seeded distributions");
   assert.equal(letters, 6, "Expected 6 seeded recommendation letters");
-  assert.equal(ttd, 16, "Expected 16 seeded TTD bookings (8 Break + 8 Suprabhatam)");
+  assert.equal(ttd, 16, "Expected 16 seeded TTD bookings (8 Break + 8 Suphadam)");
   assert.ok(audits >= 10, "Expected at least 10 seeded audit log entries");
 
   const items = await getAllItemsWithStock(false);
-  assert.equal(items.length, 9, "Expected 9 active catalog items");
+  assert.equal(items.length, 10, "Expected 10 active catalog items (incl. Sand)");
   const financial = items.find((i) => i.name === "Financial Help");
   assert.ok(financial && financial.isFinancial, "Financial Help must exist");
   assert.equal(financial.totalAmountPaise, 2100000, "Expected ₹21,000 total Financial Help");

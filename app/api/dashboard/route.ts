@@ -118,11 +118,11 @@ export async function GET() {
     ...recentTtd.map((t) => ({
       id: `ttd-${t.id}`,
       type: "TTD" as const,
-      title: `TTD ${t.kind === "BREAK" ? "Break" : "Suprabhatam"} — ${t.beneficiary?.name || "Unnamed"}`,
+      title: `TTD ${t.kind === "BREAK" ? "Break" : "Suphadam"} — ${t.beneficiary?.name || "Unnamed"}`,
       subtitle: `Darshan: ${t.date}`,
       actor: t.createdBy.name,
       timestamp: t.createdAt.toISOString(),
-      href: t.kind === "BREAK" ? "/ttd/break" : "/ttd/suprabhatam",
+      href: t.kind === "BREAK" ? "/ttd/break" : "/ttd/suphadam",
     })),
   ]
     .sort(

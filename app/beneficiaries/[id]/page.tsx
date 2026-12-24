@@ -299,7 +299,7 @@ export default function BeneficiaryProfilePage({
                     ...ben.ttdBookings.map((t) => ({
                       id: `t-${t.id}`,
                       time: t.createdAt,
-                      title: `TTD ${t.kind === "BREAK" ? "Break" : "Suprabhatam"} Darshan (${t.date})`,
+                      title: `TTD ${t.kind === "BREAK" ? "Break" : "Suphadam"} Darshan (${t.date})`,
                       detail: `Ref: ${t.reference.name}`,
                       by: t.createdBy.name,
                       href: `/ttd/history`,

@@ -61,8 +61,8 @@ const TTD_NAV: NavItem[] = [
     indent: true,
   },
   {
-    label: "Suprabhatam Darshan",
-    href: "/ttd/suprabhatam",
+    label: "Suphadam Darshan",
+    href: "/ttd/suphadam",
     icon: Calendar,
     indent: true,
   },

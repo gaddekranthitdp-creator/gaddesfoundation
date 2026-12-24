@@ -8,6 +8,16 @@ import { requireAuth } from "@/lib/auth";
 const MAX_BYTES = 5 * 1024 * 1024; // 5 MB
 const UPLOAD_DIR = path.join(process.cwd(), "storage", "uploads");
 
+function getSupabaseStorageConfig() {
+  const url = process.env.SUPABASE_URL?.replace(/\/+$/, "");
+  const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  const bucket = process.env.SUPABASE_STORAGE_BUCKET || "uploads";
+  if (url && serviceKey) {
+    return { url, serviceKey, bucket };
+  }
+  return null;
+}
+
 function detectMimeByMagicBytes(
   buf: Buffer
 ): { mime: string; ext: string } | null {
@@ -97,9 +107,34 @@ export async function POST(req: Request) {
       );
     }
 
-    fs.mkdirSync(UPLOAD_DIR, { recursive: true });
     const storedName = `${crypto.randomUUID()}${detected.ext}`;
-    fs.writeFileSync(path.join(UPLOAD_DIR, storedName), buffer);
+    const supa = getSupabaseStorageConfig();
+
+    if (supa) {
+      const uploadRes = await fetch(
+        `${supa.url}/storage/v1/object/${encodeURIComponent(supa.bucket)}/${encodeURIComponent(storedName)}`,
+        {
+          method: "POST",
+          headers: {
+            Authorization: `Bearer ${supa.serviceKey}`,
+            apikey: supa.serviceKey,
+            "Content-Type": detected.mime,
+            "x-upsert": "false",
+          },
+          body: buffer,
+        }
+      );
+
+      if (!uploadRes.ok) {
+        return NextResponse.json(
+          { error: "Failed to upload file to cloud storage" },
+          { status: 500 }
+        );
+      }
+    } else {
+      fs.mkdirSync(UPLOAD_DIR, { recursive: true });
+      fs.writeFileSync(path.join(UPLOAD_DIR, storedName), buffer);
+    }
 
     const asset = await prisma.fileAsset.create({
       data: {

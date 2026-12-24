@@ -15,12 +15,19 @@ export async function POST(req: Request) {
       );
     }
 
-    const email = parsed.data.email.trim().toLowerCase();
-    const user = await prisma.user.findUnique({ where: { email } });
+    const identifier = parsed.data.username.trim();
+    const user = await prisma.user.findFirst({
+      where: {
+        OR: [
+          { name: { equals: identifier, mode: "insensitive" } },
+          { email: { equals: identifier.toLowerCase(), mode: "insensitive" } },
+        ],
+      },
+    });
 
     if (!user || !user.active) {
       return NextResponse.json(
-        { error: "Invalid email or password" },
+        { error: "Invalid username or password" },
         { status: 401 }
       );
     }
@@ -28,7 +35,7 @@ export async function POST(req: Request) {
     const valid = await bcrypt.compare(parsed.data.password, user.passwordHash);
     if (!valid) {
       return NextResponse.json(
-        { error: "Invalid email or password" },
+        { error: "Invalid username or password" },
         { status: 401 }
       );
     }

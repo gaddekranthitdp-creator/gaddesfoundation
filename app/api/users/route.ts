@@ -38,11 +38,27 @@ export async function POST(req: Request) {
       );
     }
 
-    const email = parsed.data.email.trim().toLowerCase();
-    const existing = await prisma.user.findUnique({ where: { email } });
-    if (existing) {
+    const existingByName = await prisma.user.findFirst({
+      where: { name: { equals: parsed.data.name, mode: "insensitive" } },
+    });
+    if (existingByName) {
       return NextResponse.json(
-        { error: "A user with this email already exists" },
+        { error: "A user with this username already exists" },
+        { status: 409 }
+      );
+    }
+
+    const rawEmail = parsed.data.email?.trim().toLowerCase();
+    const slug = parsed.data.name
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "") || "user";
+    const email = rawEmail || `${slug}@gaddes.local`;
+
+    const existingByEmail = await prisma.user.findUnique({ where: { email } });
+    if (existingByEmail) {
+      return NextResponse.json(
+        { error: "A user with this username or email already exists" },
         { status: 409 }
       );
     }

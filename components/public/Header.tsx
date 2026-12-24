@@ -52,7 +52,7 @@ export function Header() {
               {site.contact.phone}
             </a>
           </div>
-          <span>{site.contact.hours}</span>
+          <span>{site.brand.name}</span>
         </div>
       </div>
 
@@ -61,7 +61,7 @@ export function Header() {
         className="sticky top-0 z-40 border-b border-border bg-white/95 backdrop-blur"
         onMouseLeave={() => setOpenMenu(null)}
       >
-        <div className="container-page flex h-16 md:h-20 items-center justify-between gap-4">
+        <div className="container-page flex h-14 md:h-16 items-center justify-between gap-4">
           <Link
             href="/"
             className="focus:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-lg"

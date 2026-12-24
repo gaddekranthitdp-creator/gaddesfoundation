@@ -53,8 +53,6 @@ export function Footer() {
           <ul className="space-y-2 text-sm text-muted">
             <li><Link href="/about" className="hover:text-accent">About Us</Link></li>
             <li><Link href="/what-we-do" className="hover:text-accent">What We Do</Link></li>
-            <li><Link href="/updates" className="hover:text-accent">Updates</Link></li>
-            <li><Link href="/gallery" className="hover:text-accent">Gallery</Link></li>
             <li><Link href="/contact" className="hover:text-accent">Contact</Link></li>
           </ul>
         </div>
@@ -124,7 +122,7 @@ export function Footer() {
       <div className="border-t border-border bg-white">
         <div className="container-page py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-muted">
           <p>
-            Â© {year} {site.brand.name}. All rights reserved.
+            © {year} {site.brand.name}. All rights reserved.
           </p>
           <button
             type="button"

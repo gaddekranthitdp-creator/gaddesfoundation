@@ -34,7 +34,6 @@ export default function UsersAndQueuePage() {
 
   const [form, setForm] = useState({
     name: "",
-    email: "",
     password: "",
     role: "OPERATOR",
   });
@@ -77,7 +76,7 @@ export default function UsersAndQueuePage() {
         return;
       }
       setShowNew(false);
-      setForm({ name: "", email: "", password: "", role: "OPERATOR" });
+      setForm({ name: "", password: "", role: "OPERATOR" });
       load();
     } finally {
       setSaving(false);
@@ -212,7 +211,10 @@ export default function UsersAndQueuePage() {
                             )}
                           </div>
                           <p className="text-xs text-[#737373]">
-                            {u.email} • Created {formatIST(u.createdAt)}
+                            {u.email && !u.email.endsWith("@gaddes.local")
+                              ? `${u.email} • `
+                              : ""}
+                            Created {formatIST(u.createdAt)}
                           </p>
                         </div>
 
@@ -240,20 +242,10 @@ export default function UsersAndQueuePage() {
                   <form onSubmit={handleCreateUser} className="space-y-3">
                     <input
                       required
-                      placeholder="Full Name"
+                      placeholder="Username / Name"
                       value={form.name}
                       onChange={(e) =>
                         setForm({ ...form, name: e.target.value })
-                      }
-                      className="input-field"
-                    />
-                    <input
-                      required
-                      type="email"
-                      placeholder="Email"
-                      value={form.email}
-                      onChange={(e) =>
-                        setForm({ ...form, email: e.target.value })
                       }
                       className="input-field"
                     />

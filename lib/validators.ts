@@ -14,7 +14,7 @@ const optStr = (max?: number) =>
     );
 
 export const loginSchema = z.object({
-  email: z.string().email("Valid email is required"),
+  username: z.string().trim().min(1, "Username is required"),
   password: z.string().min(1, "Password is required"),
 });
 
@@ -236,7 +236,7 @@ export const reconciliationAdjustSchema = z.object({
 
 export const createUserSchema = z.object({
   name: z.string().trim().min(2, "Name is required"),
-  email: z.string().email("Valid email is required"),
+  email: z.string().email("Valid email is required").optional().or(z.literal("")),
   password: z.string().min(6, "Password must be at least 6 characters"),
   role: z.enum(["MASTER", "OPERATOR"]),
 });

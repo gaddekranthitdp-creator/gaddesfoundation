@@ -9,8 +9,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "",
     "/about",
     "/what-we-do",
-    "/updates",
-    "/gallery",
     "/contact",
     "/privacy",
     "/terms",
@@ -24,10 +22,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified: new Date(),
   }));
 
-  const updateRoutes = site.updates.map((u) => ({
-    url: `${base}/updates/${u.slug}`,
-    lastModified: new Date(),
-  }));
-
-  return [...staticRoutes, ...focusRoutes, ...updateRoutes];
+  return [...staticRoutes, ...focusRoutes];
 }

@@ -3,9 +3,9 @@
     "name": "Gaddes Foundation",
     "shortMark": "GF",
     "logoImage": "",
-    "tagline": "We Care",
-    "mission": "Add Foundation mission statement here — dignified support, mobility, livelihoods, and relief for families in need.",
-    "siteUrl": "https://example.org",
+    "tagline": "Empowering Lives. Enabling Livelihoods. Building Futures.",
+    "mission": "Uplifting economically disadvantaged and marginalised communities through livelihood opportunities, women's empowerment, education, healthcare, and disability support.",
+    "siteUrl": "https://gaddefoundation.org",
     "showDonateButton": true,
     "donateLabel": "Donate / Support",
     "donateHref": "/contact",
@@ -14,16 +14,14 @@
   },
   "contact": {
     "address": "Add official office address here, Vijayawada, Andhra Pradesh",
-    "email": "contact@gaddesfoundation.example",
-    "phone": "+91 90000 00000",
-    "whatsappNumber": "919000000000",
-    "mapsUrl": "https://maps.google.com/?q=Vijayawada,Andhra+Pradesh",
-    "hours": "Monday – Saturday, 9:30 AM – 6:00 PM IST"
+    "email": "gaddeexmp@gmail.com",
+    "phone": "+91 8008509999",
+    "whatsappNumber": "918008509999",
+    "mapsUrl": "https://maps.app.goo.gl/PBZHnXsWtSQDqc6D8?g_st=iw"
   },
   "social": [
-    { "name": "Facebook", "href": "https://facebook.com/example" },
-    { "name": "Instagram", "href": "https://instagram.com/example" },
-    { "name": "YouTube", "href": "https://youtube.com/@example" }
+    { "name": "Instagram", "href": "https://www.instagram.com/gadderamamohantdp?cnvx=MWV4aHFnaGFhaXF6dg==" },
+    { "name": "Facebook", "href": "https://www.facebook.com/share/1A1eJhsLAU/" }
   ],
   "nav": [
     {
@@ -45,65 +43,63 @@
       "label": "What We Do",
       "href": "/what-we-do",
       "megaMenu": {
-        "title": "Our Focus Areas",
-        "description": "Six practical pillars serving individuals and families across local divisions.",
+        "title": "Our Core Initiatives",
+        "description": "Six initiatives serving families across Vijayawada and surrounding communities.",
         "knowMoreHref": "/what-we-do",
         "links": [
-          { "label": "Support for Persons with Disabilities", "href": "/what-we-do/persons-with-disabilities", "description": "Mobility aids & assistance" },
-          { "label": "Livelihood Support", "href": "/what-we-do/livelihood-support", "description": "Sewing machines & tools" },
-          { "label": "Relief and Essentials", "href": "/what-we-do/relief-and-essentials", "description": "Household relief & sand/supplies" },
-          { "label": "Medical and CMRF Assistance", "href": "/what-we-do/medical-and-cmrf", "description": "CM Relief Fund facilitation" },
-          { "label": "Recommendation & Referral Support", "href": "/what-we-do/recommendation-and-referral", "description": "Official support letters" },
-          { "label": "Temple Darshan Assistance", "href": "/what-we-do/temple-darshan-assistance", "description": "Break & Suphadam guidance" }
+          { "label": "Self-Employment & Livelihood Development", "href": "/what-we-do/self-employment-livelihood", "description": "Equipment for sustainable income" },
+          { "label": "Women's Empowerment", "href": "/what-we-do/womens-empowerment", "description": "Financial independence & microenterprises" },
+          { "label": "Education & Student Support", "href": "/what-we-do/education-student-support", "description": "Fees, scholarships & learning materials" },
+          { "label": "Empowerment of Persons with Disabilities", "href": "/what-we-do/persons-with-disabilities", "description": "Mobility aids & accessible livelihoods" },
+          { "label": "Healthcare & Medical Assistance", "href": "/what-we-do/healthcare-medical-assistance", "description": "Treatment & emergency medical support" },
+          { "label": "Social Welfare & Community Development", "href": "/what-we-do/social-welfare-community", "description": "Support for vulnerable families" }
         ]
       }
     },
-    { "label": "Updates", "href": "/updates" },
-    { "label": "Gallery", "href": "/gallery" },
     { "label": "Contact", "href": "/contact" }
   ],
   "heroSlides": [
     {
       "id": "slide-1",
       "image": "/images/hero-1.jpg",
-      "alt": "Gaddes Foundation community outreach banner",
+      "alt": "Gaddes Foundation community service",
       "eyebrow": "Gaddes Foundation",
-      "title": "We Care",
-      "subtitle": "Add Foundation tagline here — standing beside every family with practical welfare, mobility aids, and timely relief.",
-      "ctaLabel": "Know More",
+      "title": "Empowering Lives. Enabling Livelihoods.",
+      "subtitle": "Rooted in compassion and driven by service, supporting families with dignity, opportunity, and hope.",
+      "ctaLabel": "About Us",
       "ctaHref": "/about"
     },
     {
       "id": "slide-2",
       "image": "/images/hero-2.jpg",
-      "alt": "Livelihood tools and community support",
-      "eyebrow": "Livelihood & Dignity",
-      "title": "Tools for Self-Reliance",
-      "subtitle": "Sewing machines, vending carts, and iron boxes that help households build steady daily income.",
-      "ctaLabel": "Explore Programs",
+      "alt": "Self-employment and livelihood support",
+      "eyebrow": "Livelihood & Self-Reliance",
+      "title": "Tools for Sustainable Income",
+      "subtitle": "Supporting families with sewing machines, vending carts, ironing equipment, auto-rickshaws, and occupational tools.",
+      "ctaLabel": "What We Do",
       "ctaHref": "/what-we-do"
     },
     {
       "id": "slide-3",
       "image": "/images/hero-3.jpg",
-      "alt": "Medical and CMRF relief facilitation",
-      "eyebrow": "Health & Relief",
-      "title": "Support When It Matters Most",
-      "subtitle": "Guiding families through CMRF applications, medical referrals, and essential relief distribution.",
+      "alt": "Community welfare and medical support",
+      "eyebrow": "Welfare & Healthcare",
+      "title": "Standing With Families in Need",
+      "subtitle": "Extending assistance across education, women's empowerment, disability support, and medical care.",
       "ctaLabel": "Contact Us",
       "ctaHref": "/contact"
     }
   ],
   "founder": {
     "photo": "/images/founder.jpg",
-    "photoAlt": "Founder and Chairperson portrait placeholder",
-    "eyebrow": "Message from the Chairperson",
-    "quote": "Add founder message here — meaningful service is not measured by grand announcements, but by showing up quietly when a family needs help most.",
-    "name": "Add Chairperson Name",
-    "designation": "Founder & Chairperson, Gaddes Foundation",
-    "ctaLabel": "Read More",
+    "photoAlt": "Sri Gadde Rama Mohan",
+    "eyebrow": "The Inspiration Behind Our Foundation",
+    "quote": "Financial hardship should never determine an individual's future. Every person deserves the opportunity to live with dignity, independence, and hope.",
+    "name": "Sri Gadde Rama Mohan, M.Sc.",
+    "designation": "Former Member of Parliament | MLA, Vijayawada East",
+    "ctaLabel": "Read Our Story",
     "ctaHref": "/about#founder",
-    "fullMessage": "Add the complete chairperson letter here. Share the personal motivation behind starting Gaddes Foundation, the local communities served, and the promise of transparent, accountable welfare support."
+    "fullMessage": "Alongside Smt. Gadde Anuradha, Former Chairperson of Krishna District Zilla Parishad, Gaddes Foundation carries forward a shared commitment to self-employment, women's empowerment, education, healthcare, disability support, and social welfare."
   },
   "latest": [
     {
@@ -166,154 +162,115 @@
   ],
   "focusAreas": [
     {
-      "slug": "persons-with-disabilities",
-      "title": "Support for Persons with Disabilities",
-      "short": "Mobility aids, assistive devices, and priority welfare support to enable independent living.",
-      "image": "/images/focus-1.jpg",
-      "alt": "Support for Persons with Disabilities",
-      "body": [
-        "Add detailed description here about how Gaddes Foundation supports persons with disabilities through wheelchairs, crutches, walkers, tricycles, and guidance for official certificates.",
-        "Outline eligibility, document requirements, and how families can reach the office for assessment."
-      ],
-      "highlights": [
-        "Mobility aids & assistive devices",
-        "Guidance for disability certificates",
-        "Priority counter assistance"
-      ]
-    },
-    {
-      "slug": "livelihood-support",
-      "title": "Livelihood Support",
-      "short": "Sewing machines, vending carts, iron carts, food carts, and tools for sustainable self-employment.",
+      "slug": "self-employment-livelihood",
+      "title": "Self-Employment & Livelihood Development",
+      "short": "Empowering individuals to establish their own businesses and generate sustainable income with essential equipment and resources.",
       "image": "/images/focus-2.jpg",
-      "alt": "Livelihood Support",
+      "alt": "Self-Employment and Livelihood Development",
       "body": [
-        "Add detailed description here explaining how livelihood equipment helps families build stable, dignified daily income without long-term dependency.",
-        "Include information on sewing machines, iron boxes, iron carts, food carts, platform rickshaws, and baddi kottu support."
+        "We empower individuals to establish their own businesses and generate sustainable income by providing essential equipment and resources.",
+        "Recognising that many individuals possess the skills and determination to succeed but lack the resources to start, Gaddes Foundation helps families become self-reliant with dignity."
       ],
       "highlights": [
-        "Sewing machines for women & artisans",
-        "Vending, iron & food carts",
-        "Platform rickshaws & micro-kiosks"
+        "Auto-rickshaws",
+        "Street vending carts",
+        "Food kiosks and mobile food stalls",
+        "Sewing and tailoring machines",
+        "Charcoal and electric ironing boxes",
+        "Hand tools and professional toolkits",
+        "Small-scale business equipment and machinery",
+        "Occupation-specific tools for skilled workers and artisans"
       ]
     },
     {
-      "slug": "relief-and-essentials",
-      "title": "Relief and Essentials",
-      "short": "Timely household essentials, construction sand support, and emergency relief during difficult times.",
+      "slug": "womens-empowerment",
+      "title": "Women's Empowerment",
+      "short": "Supporting women in becoming financially independent and creating secure futures for their families.",
       "image": "/images/focus-3.jpg",
-      "alt": "Relief and Essentials",
+      "alt": "Women's Empowerment",
       "body": [
-        "Add detailed description here covering seasonal relief drives, essential supplies, and practical material aid for vulnerable households.",
-        "Describe how community volunteers verify needs and coordinate transparent distribution."
+        "We believe financial independence gives women greater confidence, strengthens families, and creates opportunities for future generations.",
+        "Our women's empowerment efforts focus on practical microenterprise support, skill-based income generation, and dedicated assistance for widows, single mothers, and economically disadvantaged women."
       ],
       "highlights": [
-        "Seasonal & emergency relief",
-        "Essential household supplies",
-        "Sand & basic repair support"
+        "Women-led microenterprises",
+        "Tailoring and garment-making assistance",
+        "Home-based business opportunities",
+        "Food vending and small retail businesses",
+        "Income-generating equipment",
+        "Support for widows, single mothers and economically disadvantaged women"
       ]
     },
     {
-      "slug": "medical-and-cmrf",
-      "title": "Medical and CMRF Assistance",
-      "short": "End-to-end documentation help for Chief Minister's Relief Fund reimbursement and financial assistance.",
-      "image": "/images/focus-4.jpg",
-      "alt": "Medical and CMRF Assistance",
-      "body": [
-        "Add detailed description here explaining how the foundation assists families in preparing covering letters, tracking CMRF applications (Reimbursement and Financial Assistance), and following up on sanctions.",
-        "Clarify that official sanctions are decided solely by the government authority."
-      ],
-      "highlights": [
-        "CMRF Reimbursement (R) filing help",
-        "CMRF Financial Assistance (FA) support",
-        "Hospital referral coordination"
-      ]
-    },
-    {
-      "slug": "recommendation-and-referral",
-      "title": "Recommendation and Referral Support",
-      "short": "Verified recommendation letters connecting citizens with hospitals, schools, banks, and offices.",
+      "slug": "education-student-support",
+      "title": "Education & Student Support",
+      "short": "Supporting deserving students with fees, scholarships, books, uniforms, and vocational education assistance.",
       "image": "/images/focus-5.jpg",
-      "alt": "Recommendation and Referral Support",
+      "alt": "Education and Student Support",
       "body": [
-        "Add detailed description here explaining the recommendation letter process and how every issued letter is recorded with date, recipient, and supporting documentation.",
-        "List common offices and institutions that beneficiaries are referred to."
+        "We believe that every child deserves the opportunity to pursue their dreams, irrespective of their social or economic background.",
+        "Through academic assistance and encouragement for girls' education, Gaddes Foundation helps students stay in school and progress toward higher and vocational education."
       ],
       "highlights": [
-        "Official letterhead recommendation letters",
-        "Tracked digital archive",
-        "Follow-up guidance for families"
+        "Payment of school and college fees",
+        "Higher education assistance",
+        "Scholarships and educational financial support",
+        "Books, uniforms and learning materials",
+        "Vocational and professional education assistance"
       ]
     },
     {
-      "slug": "temple-darshan-assistance",
-      "title": "Temple Darshan Assistance",
-      "short": "Structured coordination for TTD Break Darshan and Suphadam Darshan recommendation requests.",
+      "slug": "persons-with-disabilities",
+      "title": "Empowerment of Persons with Disabilities",
+      "short": "Promoting independence, accessibility, and social inclusion through mobility aids and accessible livelihoods.",
+      "image": "/images/focus-1.jpg",
+      "alt": "Empowerment of Persons with Disabilities",
+      "body": [
+        "We promote independence, accessibility, and social inclusion for persons with disabilities.",
+        "By combining mobility support with self-employment tools and financial assistance, we help individuals participate fully and confidently in everyday life."
+      ],
+      "highlights": [
+        "Battery-operated tricycles",
+        "Mobility assistance and supportive equipment",
+        "Self-employment tools",
+        "Financial assistance",
+        "Accessible livelihood opportunities"
+      ]
+    },
+    {
+      "slug": "healthcare-medical-assistance",
+      "title": "Healthcare & Medical Assistance",
+      "short": "Extending financial support to individuals and families struggling to afford essential medical treatment and emergency care.",
+      "image": "/images/focus-4.jpg",
+      "alt": "Healthcare and Medical Assistance",
+      "body": [
+        "We extend financial support to individuals and families struggling to afford essential medical treatment, hospital expenses, and emergency healthcare.",
+        "Our team helps guide families through documentation and relief support when medical emergencies create sudden financial hardship."
+      ],
+      "highlights": [
+        "Essential medical treatment support",
+        "Hospital expense assistance",
+        "Emergency healthcare guidance"
+      ]
+    },
+    {
+      "slug": "social-welfare-community",
+      "title": "Social Welfare & Community Development",
+      "short": "Supporting vulnerable families, senior citizens, widows, and individuals facing difficult circumstances.",
       "image": "/images/focus-6.jpg",
-      "alt": "Temple Darshan Assistance",
+      "alt": "Social Welfare and Community Development",
       "body": [
-        "Add detailed description here explaining scheduling rules, advance notice requirements, and supporting documents needed for Break Darshan and Suphadam Darshan requests.",
-        "Note applicable non-booking days clearly for visitors."
+        "We support vulnerable families, senior citizens, widows, and individuals facing difficult circumstances, helping them improve their living conditions and rebuild their lives with dignity.",
+        "Our approach is rooted in compassion, equality, integrity, and lasting community development."
       ],
       "highlights": [
-        "Break Darshan scheduling",
-        "Suphadam Darshan coordination",
-        "Transparent slot calendar"
+        "Support for vulnerable families",
+        "Assistance for senior citizens and widows",
+        "Inclusive community welfare programs"
       ]
     }
   ],
-  "updates": [
-    {
-      "slug": "annual-mobility-aid-camp",
-      "date": "12 Dec 2026",
-      "category": "Program",
-      "title": "Annual Mobility Aid & Livelihood Camp",
-      "summary": "Add short summary here about the latest camp held across local divisions.",
-      "image": "/images/latest-1.jpg",
-      "alt": "Annual Mobility Aid Camp",
-      "body": [
-        "Add the full article content here. Describe the date, venue, number of families assisted, and volunteers who participated.",
-        "Include quotes from community members or trustees if available."
-      ]
-    },
-    {
-      "slug": "cmrf-assistance-milestone",
-      "date": "22 Nov 2026",
-      "category": "Health",
-      "title": "CMRF Assistance Desk Reaches Milestone",
-      "summary": "Add short summary here about medical relief files coordinated this quarter.",
-      "image": "/images/latest-3.jpg",
-      "alt": "CMRF Assistance Desk",
-      "body": [
-        "Add the full update here explaining how families received guidance with hospital bills, covering letters, and follow-up documentation.",
-        "Remind readers of office timings for submitting CMRF paperwork."
-      ]
-    },
-    {
-      "slug": "winter-essentials-drive",
-      "date": "08 Nov 2026",
-      "category": "Relief",
-      "title": "Seasonal Essentials & Relief Drive",
-      "summary": "Add short summary here about essential items distributed to senior citizens and families.",
-      "image": "/images/featured.jpg",
-      "alt": "Seasonal relief drive",
-      "body": [
-        "Add the full story here covering the divisions visited and how donors or volunteers can participate in the next drive."
-      ]
-    },
-    {
-      "slug": "volunteer-orientation-session",
-      "date": "19 Oct 2026",
-      "category": "Community",
-      "title": "Volunteer Orientation & Field Training",
-      "summary": "Add short summary here about welcoming new community volunteers to the foundation.",
-      "image": "/images/join.jpg",
-      "alt": "Volunteer orientation session",
-      "body": [
-        "Add details about training sessions, division coordination, and how interested citizens can join."
-      ]
-    }
-  ],
+  "updates": [],
   "featuredStory": {
     "eyebrow": "Featured Story",
     "title": "Add Featured Story Headline Here",
@@ -323,29 +280,7 @@
     "ctaLabel": "View",
     "ctaHref": "/updates/winter-essentials-drive"
   },
-  "events": [
-    {
-      "id": "event-1",
-      "date": "10 Jan 2027",
-      "status": "Upcoming",
-      "title": "Community Livelihood Distribution Camp",
-      "place": "Add Venue Name, Vijayawada"
-    },
-    {
-      "id": "event-2",
-      "date": "24 Jan 2027",
-      "status": "Upcoming",
-      "title": "Medical Screening & CMRF Help Desk",
-      "place": "Add Community Hall, Division 07A"
-    },
-    {
-      "id": "event-3",
-      "date": "12 Dec 2026",
-      "status": "Past",
-      "title": "Annual Mobility Aid & Relief Drive",
-      "place": "Gaddes Foundation Office Premises"
-    }
-  ],
+  "events": [],
   "joinCard": {
     "eyebrow": "Get Involved",
     "title": "Join Us as a Volunteer",
@@ -364,7 +299,7 @@
   },
   "about": {
     "title": "About Us",
-    "subtitle": "Gadde’s Foundation",
+    "subtitle": "Gaddes Foundation",
     "tagline": "Empowering Lives. Enabling Livelihoods. Building Futures.",
     "storyHeading": "Our Story",
     "story": [
@@ -517,16 +452,7 @@
     "closingTagline": "Rooted in Compassion. Driven by Service. Committed to Empowerment.",
     "team": []
   },
-  "gallery": [
-    { "src": "/images/hero-1.jpg", "alt": "Community outreach session", "caption": "Community outreach" },
-    { "src": "/images/focus-1.jpg", "alt": "Mobility aid support", "caption": "Mobility aid support" },
-    { "src": "/images/focus-2.jpg", "alt": "Livelihood support program", "caption": "Livelihood support" },
-    { "src": "/images/focus-3.jpg", "alt": "Relief essentials distribution", "caption": "Relief essentials" },
-    { "src": "/images/focus-4.jpg", "alt": "Medical assistance desk", "caption": "Medical & CMRF help" },
-    { "src": "/images/featured.jpg", "alt": "Seasonal camp banner", "caption": "Seasonal camp" },
-    { "src": "/images/join.jpg", "alt": "Volunteer team gathering", "caption": "Volunteers" },
-    { "src": "/images/latest-1.jpg", "alt": "Annual camp highlight", "caption": "Annual camp" }
-  ],
+  "gallery": [],
   "legal": {
     "privacyUpdated": "24 December 2026",
     "privacySections": [

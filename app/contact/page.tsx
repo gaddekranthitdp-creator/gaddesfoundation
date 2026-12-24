@@ -1,6 +1,6 @@
 ﻿import { PublicShell } from "@/components/public/PublicShell";
 import type { Metadata } from "next";
-import { MapPin, Phone, Mail, MessageCircle, ExternalLink, Clock } from "lucide-react";
+import { MapPin, Phone, Mail, MessageCircle, ExternalLink } from "lucide-react";
 import { getSite } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -43,14 +43,6 @@ export default function ContactPage() {
               >
                 Open in Google Maps <ExternalLink className="h-3.5 w-3.5" />
               </a>
-            </div>
-          </div>
-
-          <div className="flex items-start gap-3">
-            <Clock className="h-5 w-5 text-accent shrink-0 mt-0.5" />
-            <div>
-              <h2 className="text-sm font-semibold text-ink">Office Hours</h2>
-              <p className="mt-1 text-sm text-muted">{contact.hours}</p>
             </div>
           </div>
 

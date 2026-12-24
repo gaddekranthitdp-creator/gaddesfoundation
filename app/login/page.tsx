@@ -6,7 +6,7 @@ import { BrandLogo } from "@/components/BrandLogo";
 
 export default function LoginPage() {
   const router = useRouter();
-  const [email, setEmail] = useState("");
+  const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
@@ -19,7 +19,7 @@ export default function LoginPage() {
       const res = await fetch("/api/auth/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, password }),
+        body: JSON.stringify({ username, password }),
       });
       const data = await res.json();
       if (!res.ok) {
@@ -52,90 +52,51 @@ export default function LoginPage() {
             </span>
           </div>
           <div className="p-6 space-y-5">
-
-          <form onSubmit={handleSubmit} className="space-y-4">
-            <div>
-              <label className="block text-xs font-medium text-[#1F1410] mb-1.5">
-                Email
-              </label>
-              <input
-                type="email"
-                required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="operator@seva.demo"
-                className="input-field"
-              />
-            </div>
-
-            <div>
-              <label className="block text-xs font-medium text-[#1F1410] mb-1.5">
-                Password
-              </label>
-              <input
-                type="password"
-                required
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder="Enter password"
-                className="input-field"
-              />
-            </div>
-
-            {error && (
-              <div className="rounded-xl border border-[#B3261E] bg-[#B3261E]/10 px-3 py-2 text-xs font-medium text-[#B3261E]">
-                {error}
+            <form onSubmit={handleSubmit} className="space-y-4">
+              <div>
+                <label className="block text-xs font-medium text-[#1F1410] mb-1.5">
+                  Username
+                </label>
+                <input
+                  type="text"
+                  required
+                  autoComplete="username"
+                  value={username}
+                  onChange={(e) => setUsername(e.target.value)}
+                  placeholder="Enter username"
+                  className="input-field"
+                />
               </div>
-            )}
 
-            <button
-              type="submit"
-              disabled={loading}
-              className="btn-primary w-full"
-            >
-              {loading ? "Signing in..." : "Sign In"}
-            </button>
-          </form>
-          </div>
-        </div>
+              <div>
+                <label className="block text-xs font-medium text-[#1F1410] mb-1.5">
+                  Password
+                </label>
+                <input
+                  type="password"
+                  required
+                  autoComplete="current-password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="Enter password"
+                  className="input-field"
+                />
+              </div>
 
-        <div className="rounded-xl border border-[#EADFCB] bg-white p-4 space-y-2.5">
-          <p className="text-xs font-semibold uppercase tracking-wider text-[#6B5E57]">
-            Demo Credentials
-          </p>
-          <div className="grid grid-cols-1 gap-2">
-            <button
-              type="button"
-              onClick={() => {
-                setEmail("master@seva.demo");
-                setPassword("Master@123");
-              }}
-              className="flex items-center justify-between rounded-lg border border-[#EADFCB] bg-[#FFFBF2] px-3 py-2 text-left text-xs hover:border-[#B3261E] transition-colors"
-            >
-              <span>
-                <strong className="text-[#1F1410]">Master:</strong>{" "}
-                <span className="text-[#6B5E57]">master@seva.demo</span>
-              </span>
-              <span className="font-mono text-[11px] text-[#6B5E57]">
-                Master@123
-              </span>
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                setEmail("operator@seva.demo");
-                setPassword("Operator@123");
-              }}
-              className="flex items-center justify-between rounded-lg border border-[#EADFCB] bg-[#FFFBF2] px-3 py-2 text-left text-xs hover:border-[#B3261E] transition-colors"
-            >
-              <span>
-                <strong className="text-[#1F1410]">Operator:</strong>{" "}
-                <span className="text-[#6B5E57]">operator@seva.demo</span>
-              </span>
-              <span className="font-mono text-[11px] text-[#6B5E57]">
-                Operator@123
-              </span>
-            </button>
+              {error && (
+                <div className="rounded-xl border border-[#B3261E] bg-[#B3261E]/10 px-3 py-2 text-xs font-medium text-[#B3261E]">
+                  {error}
+                </div>
+              )}
+
+              <button
+                type="submit"
+                disabled={loading}
+                className="btn-primary w-full"
+              >
+                {loading ? "Signing in..." : "Sign In"}
+              </button>
+            </form>
           </div>
         </div>
       </div>

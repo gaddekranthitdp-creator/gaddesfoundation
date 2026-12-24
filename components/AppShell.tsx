@@ -137,6 +137,11 @@ export function AppShell({
 
   useEffect(() => {
     let active = true;
+    if (cachedUser) {
+      setUser(cachedUser);
+      setLoading(false);
+      return;
+    }
     fetch("/api/auth/me")
       .then(async (res) => {
         if (!res.ok) {
@@ -255,7 +260,9 @@ export function AppShell({
               <p className="truncate text-sm font-medium text-[#1F1410]">
                 {user.name}
               </p>
-              <p className="truncate text-xs text-[#6B5E57]">{user.email}</p>
+              {user.email && !user.email.endsWith("@gaddes.local") && (
+                <p className="truncate text-xs text-[#6B5E57]">{user.email}</p>
+              )}
             </div>
             <span className="shrink-0 rounded-md bg-[#F5B700] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#1F1410]">
               {user.role}
@@ -322,7 +329,9 @@ export function AppShell({
             <div className="border-t border-[#EADFCB] pt-4 mt-4 space-y-3">
               <div>
                 <p className="text-sm font-medium">{user.name}</p>
-                <p className="text-xs text-[#6B5E57]">{user.email}</p>
+                {user.email && !user.email.endsWith("@gaddes.local") && (
+                  <p className="text-xs text-[#6B5E57]">{user.email}</p>
+                )}
               </div>
               {installPrompt && (
                 <button

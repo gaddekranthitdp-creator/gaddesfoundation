@@ -2,15 +2,26 @@
   "brand": {
     "name": "Gaddes Foundation",
     "shortMark": "GF",
-    "logoImage": "",
+    "logoImage": "/images/gaddesfoundation-mark.png",
     "tagline": "Empowering Lives. Enabling Livelihoods. Building Futures.",
     "mission": "Uplifting economically disadvantaged and marginalised communities through livelihood opportunities, women's empowerment, education, healthcare, and disability support.",
     "siteUrl": "https://gaddefoundation.org",
     "showDonateButton": true,
     "donateLabel": "Donate / Support",
-    "donateHref": "/contact",
+    "donateHref": "/donate",
     "accentColor": "#B3261E",
     "accentHoverColor": "#8F1D17"
+  },
+  "donate": {
+    "title": "Donate / Support",
+    "subtitle": "Your contribution helps Gaddes Foundation support livelihoods, women's empowerment, education, healthcare, and vulnerable families.",
+    "accountName": "GADDES FOUNDATION",
+    "accountNumber": "146210100042234",
+    "ifscCode": "UBIN0814628",
+    "micrCode": "520026027",
+    "swiftCode": "UBIN0814628",
+    "bankName": "UNION BANK OF INDIA",
+    "branchAddress": "Near Carmel Church, Umashankar Nagar, Kanuru, Vijayawada - 520007"
   },
   "contact": {
     "address": "Add official office address here, Vijayawada, Andhra Pradesh",

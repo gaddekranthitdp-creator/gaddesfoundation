@@ -6,7 +6,7 @@ import { Search, UserPlus, ChevronRight } from "lucide-react";
 import { AppShell } from "@/components/AppShell";
 import { CardSkeleton, EmptyState } from "@/components/Skeleton";
 import { FileUploadField, type UploadedFileMeta } from "@/components/FileUploadField";
-import { formatCategory } from "@/lib/format";
+import { BENEFICIARY_CATEGORIES, formatCategory } from "@/lib/format";
 
 interface BeneficiaryRow {
   id: string;
@@ -178,10 +178,11 @@ export default function BeneficiariesPage() {
                 aria-label="Filter by category"
               >
                 <option value="ALL">All Categories</option>
-                <option value="PWD">PwD</option>
-                <option value="BACKWARD_CLASS">Backward Class</option>
-                <option value="OFFICE">Office</option>
-                <option value="OTHER">Other</option>
+                {BENEFICIARY_CATEGORIES.map((c) => (
+                  <option key={c.value} value={c.value}>
+                    {c.label}
+                  </option>
+                ))}
               </select>
 
               <input
@@ -404,10 +405,11 @@ export default function BeneficiariesPage() {
                       className="input-field"
                     >
                       <option value="">Category (Optional)</option>
-                      <option value="PWD">PwD</option>
-                      <option value="BACKWARD_CLASS">Backward Class</option>
-                      <option value="OFFICE">Office</option>
-                      <option value="OTHER">Other</option>
+                      {BENEFICIARY_CATEGORIES.map((c) => (
+                        <option key={c.value} value={c.value}>
+                          {c.label}
+                        </option>
+                      ))}
                     </select>
                     {form.category === "OTHER" && (
                       <input

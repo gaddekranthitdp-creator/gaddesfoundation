@@ -12,7 +12,7 @@ export function BrandLogo({ inverted = false }: { inverted?: boolean }) {
         <img
           src={brand.logoImage}
           alt={brand.name}
-          className="h-8 w-8 rounded-lg object-contain"
+          className="h-9 w-9 shrink-0 rounded-lg bg-white object-contain"
         />
       ) : (
         <svg

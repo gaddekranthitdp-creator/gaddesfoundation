@@ -25,10 +25,14 @@ export const metadata: Metadata = {
   },
   description: site.brand.mission,
   manifest: "/manifest.json",
+  icons: {
+    icon: "/icons/icon-192.png",
+    apple: "/icons/icon-192.png",
+  },
   appleWebApp: {
     capable: true,
     statusBarStyle: "black-translucent",
-    title: site.brand.name,
+    title: "GaddesFoundation",
   },
 };
 

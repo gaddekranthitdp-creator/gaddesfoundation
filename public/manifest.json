@@ -1,6 +1,6 @@
 {
-  "name": "Gaddes Foundation",
-  "short_name": "Gaddes Foundation",
+  "name": "GaddesFoundation",
+  "short_name": "GaddesFoundation",
   "description": "Beneficiary distribution, inventory, referral letters, and TTD darshan tracking for Gaddes Foundation.",
   "start_url": "/dashboard",
   "scope": "/",

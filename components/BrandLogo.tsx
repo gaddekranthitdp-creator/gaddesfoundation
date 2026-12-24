@@ -7,16 +7,12 @@ export function BrandLogo({
 }) {
   return (
     <div className="inline-flex items-center gap-2.5 select-none">
-      <div
-        className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg font-bold text-xs tracking-tight ${
-          inverted
-            ? "bg-[#F5B700] text-[#1F1410]"
-            : "bg-[#B3261E] text-white"
-        }`}
-        aria-hidden="true"
-      >
-        GF
-      </div>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src="/images/gaddesfoundation-mark.png"
+        alt="Gaddes Foundation"
+        className="h-8 w-8 shrink-0 rounded-lg bg-white object-contain p-0.5 shadow-sm"
+      />
       {!compact && (
         <span
           className={`text-base font-semibold tracking-tight ${

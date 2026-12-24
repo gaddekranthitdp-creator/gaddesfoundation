@@ -79,7 +79,19 @@ export const createBeneficiarySchema = z.object({
     .nullable()
     .transform((v) => (v && v.length > 0 ? v : null))
     .refine(
-      (v) => !v || ["PWD", "BACKWARD_CLASS", "OFFICE", "OTHER"].includes(v),
+      (v) =>
+        !v ||
+        [
+          "GENERAL",
+          "SC",
+          "ST",
+          "OBC",
+          "EWS",
+          "PWD",
+          "BACKWARD_CLASS",
+          "OFFICE",
+          "OTHER",
+        ].includes(v),
       "Invalid category"
     ),
   categoryOther: optStr(120),
@@ -112,7 +124,19 @@ export const updateBeneficiarySchema = z.object({
     .nullable()
     .transform((v) => (v && v.length > 0 ? v : null))
     .refine(
-      (v) => !v || ["PWD", "BACKWARD_CLASS", "OFFICE", "OTHER"].includes(v),
+      (v) =>
+        !v ||
+        [
+          "GENERAL",
+          "SC",
+          "ST",
+          "OBC",
+          "EWS",
+          "PWD",
+          "BACKWARD_CLASS",
+          "OFFICE",
+          "OTHER",
+        ].includes(v),
       "Invalid category"
     ),
   categoryOther: optStr(120),

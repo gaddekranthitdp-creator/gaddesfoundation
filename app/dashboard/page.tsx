@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import {
   PackageCheck,
   UserPlus,
@@ -9,19 +10,19 @@ import {
   AlertTriangle,
   ArrowUpRight,
 } from "lucide-react";
-import {
-  ResponsiveContainer,
-  BarChart,
-  Bar,
-  XAxis,
-  YAxis,
-  Tooltip,
-  CartesianGrid,
-} from "recharts";
 import { AppShell } from "@/components/AppShell";
 import { CardSkeleton } from "@/components/Skeleton";
 import { formatIST } from "@/lib/format";
 import { formatRupees } from "@/lib/stock";
+
+const DashboardChart = dynamic(() => import("@/components/DashboardChart"), {
+  ssr: false,
+  loading: () => (
+    <div className="h-64 w-full flex items-center justify-center text-xs text-[#6B5E57]">
+      Loading chart...
+    </div>
+  ),
+});
 
 interface DashboardData {
   stats: {
@@ -51,18 +52,28 @@ interface DashboardData {
   }>;
 }
 
+let cachedDashboard: DashboardData | null = null;
+
 export default function DashboardPage() {
-  const [data, setData] = useState<DashboardData | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [data, setData] = useState<DashboardData | null>(cachedDashboard);
+  const [loading, setLoading] = useState(!cachedDashboard);
 
   useEffect(() => {
+    let active = true;
     fetch("/api/dashboard")
-      .then((r) => r.json())
+      .then((r) => (r.ok ? r.json() : null))
       .then((d) => {
+        if (!active || !d) return;
+        cachedDashboard = d;
         setData(d);
         setLoading(false);
       })
-      .catch(() => setLoading(false));
+      .catch(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
   }, []);
 
   return (
@@ -140,7 +151,7 @@ export default function DashboardPage() {
               </div>
 
               <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                {/* Bar Chart */}
+                {/* Bar Chart (lazy-loaded only when data exists) */}
                 <div className="card p-5 lg:col-span-2">
                   <div className="flex items-center justify-between mb-4">
                     <h2 className="text-sm font-semibold text-[#1F1410]">
@@ -148,38 +159,18 @@ export default function DashboardPage() {
                     </h2>
                     <span className="text-xs text-[#6B5E57]">Units issued</span>
                   </div>
-                  <div className="h-64 w-full">
-                    <ResponsiveContainer width="100%" height="100%">
-                      <BarChart
-                        data={data.chartData}
-                        margin={{ top: 8, right: 8, left: -16, bottom: 24 }}
-                      >
-                        <CartesianGrid strokeDasharray="3 3" stroke="#EADFCB" />
-                        <XAxis
-                          dataKey="name"
-                          tick={{ fontSize: 11, fill: "#6B5E57" }}
-                          angle={-20}
-                          textAnchor="end"
-                          interval={0}
-                        />
-                        <YAxis tick={{ fontSize: 11, fill: "#6B5E57" }} />
-                        <Tooltip
-                          contentStyle={{
-                            backgroundColor: "#ffffff",
-                            border: "1px solid #EADFCB",
-                            borderRadius: "8px",
-                            fontSize: "12px",
-                            color: "#1F1410",
-                          }}
-                        />
-                        <Bar
-                          dataKey="distributed"
-                          fill="#B3261E"
-                          radius={[4, 4, 0, 0]}
-                        />
-                      </BarChart>
-                    </ResponsiveContainer>
-                  </div>
+                  {data.chartData.length === 0 ? (
+                    <div className="h-48 w-full flex flex-col items-center justify-center text-center gap-2 rounded-xl border border-dashed border-[#EADFCB] bg-[#FFFBF2] px-4">
+                      <p className="text-sm font-medium text-[#1F1410]">
+                        No distributions recorded yet
+                      </p>
+                      <p className="text-xs text-[#6B5E57]">
+                        Once you record distributions, this chart will show totals by item.
+                      </p>
+                    </div>
+                  ) : (
+                    <DashboardChart data={data.chartData} />
+                  )}
                 </div>
 
                 {/* Low Stock Alerts */}
@@ -239,27 +230,33 @@ export default function DashboardPage() {
                     View all
                   </Link>
                 </div>
-                <div className="divide-y divide-[#EADFCB]/60">
-                  {data.recentActivity.map((act) => (
-                    <Link
-                      key={act.id}
-                      href={act.href}
-                      className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 py-3 hover:bg-[#FFFBF2] px-2 -mx-2 rounded-lg transition-colors"
-                    >
-                      <div className="min-w-0">
-                        <p className="text-sm font-medium text-[#1F1410] truncate">
-                          {act.title}
-                        </p>
-                        <p className="text-xs text-[#6B5E57] truncate">
-                          {act.subtitle} • by {act.actor}
-                        </p>
-                      </div>
-                      <span className="text-xs text-[#6B5E57] shrink-0">
-                        {formatIST(act.timestamp)}
-                      </span>
-                    </Link>
-                  ))}
-                </div>
+                {data.recentActivity.length === 0 ? (
+                  <p className="text-xs text-[#6B5E57] py-4">
+                    No activity recorded yet. Start by adding stock, beneficiaries, or a distribution.
+                  </p>
+                ) : (
+                  <div className="divide-y divide-[#EADFCB]/60">
+                    {data.recentActivity.map((act) => (
+                      <Link
+                        key={act.id}
+                        href={act.href}
+                        className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 py-3 hover:bg-[#FFFBF2] px-2 -mx-2 rounded-lg transition-colors"
+                      >
+                        <div className="min-w-0">
+                          <p className="text-sm font-medium text-[#1F1410] truncate">
+                            {act.title}
+                          </p>
+                          <p className="text-xs text-[#6B5E57] truncate">
+                            {act.subtitle} • by {act.actor}
+                          </p>
+                        </div>
+                        <span className="text-xs text-[#6B5E57] shrink-0">
+                          {formatIST(act.timestamp)}
+                        </span>
+                      </Link>
+                    ))}
+                  </div>
+                )}
               </div>
             </>
           )}

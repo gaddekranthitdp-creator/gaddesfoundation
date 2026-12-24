@@ -1,7 +1,8 @@
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
+import { Inter, Playfair_Display } from "next/font/google";
 import "./globals.css";
 import { PwaRegister } from "@/components/PwaRegister";
+import { getSite } from "@/lib/site";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -9,15 +10,25 @@ const inter = Inter({
   display: "swap",
 });
 
+const playfair = Playfair_Display({
+  subsets: ["latin"],
+  variable: "--font-playfair",
+  display: "swap",
+});
+
+const site = getSite();
+
 export const metadata: Metadata = {
-  title: "Gaddes Foundation — Beneficiary & Welfare Tracker",
-  description:
-    "Beneficiary distribution, inventory, referral letters, and TTD darshan tracking for Gaddes Foundation.",
+  title: {
+    default: `${site.brand.name} — ${site.brand.tagline}`,
+    template: `%s | ${site.brand.name}`,
+  },
+  description: site.brand.mission,
   manifest: "/manifest.json",
   appleWebApp: {
     capable: true,
     statusBarStyle: "black-translucent",
-    title: "Gaddes Foundation",
+    title: site.brand.name,
   },
 };
 
@@ -33,7 +44,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={inter.variable}>
+    <html lang="en" className={`${inter.variable} ${playfair.variable}`}>
       <body className="font-sans bg-[#FFFBF2] text-[#1F1410] min-h-screen">
         <PwaRegister />
         {children}

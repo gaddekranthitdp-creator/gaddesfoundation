@@ -72,7 +72,7 @@
   "heroSlides": [
     {
       "id": "slide-1",
-      "image": "/images/hero-1.jpg",
+      "image": "/images/hero-community.webp",
       "alt": "Gaddes Foundation community service",
       "eyebrow": "Gaddes Foundation",
       "title": "Empowering Lives. Enabling Livelihoods.",
@@ -82,7 +82,7 @@
     },
     {
       "id": "slide-2",
-      "image": "/images/hero-2.jpg",
+      "image": "/images/gallery-01.webp",
       "alt": "Self-employment and livelihood support",
       "eyebrow": "Livelihood & Self-Reliance",
       "title": "Tools for Sustainable Income",
@@ -92,7 +92,7 @@
     },
     {
       "id": "slide-3",
-      "image": "/images/hero-3.jpg",
+      "image": "/images/gallery-02.webp",
       "alt": "Community welfare and medical support",
       "eyebrow": "Welfare & Healthcare",
       "title": "Standing With Families in Need",
@@ -102,7 +102,7 @@
     }
   ],
   "founder": {
-    "photo": "/images/founder.jpg",
+    "photo": "/images/about-volunteers.webp",
     "photoAlt": "Sri Gadde Rama Mohan",
     "eyebrow": "The Inspiration Behind Our Foundation",
     "quote": "Financial hardship should never determine an individual's future. Every person deserves the opportunity to live with dignity, independence, and hope.",
@@ -176,7 +176,7 @@
       "slug": "self-employment-livelihood",
       "title": "Self-Employment & Livelihood Development",
       "short": "Empowering individuals to establish their own businesses and generate sustainable income with essential equipment and resources.",
-      "image": "/images/focus-2.jpg",
+      "image": "/images/program-02-livelihood-tools.webp",
       "alt": "Self-Employment and Livelihood Development",
       "body": [
         "We empower individuals to establish their own businesses and generate sustainable income by providing essential equipment and resources.",
@@ -197,7 +197,7 @@
       "slug": "womens-empowerment",
       "title": "Women's Empowerment",
       "short": "Supporting women in becoming financially independent and creating secure futures for their families.",
-      "image": "/images/focus-3.jpg",
+      "image": "/images/program-03-womens-empowerment.webp",
       "alt": "Women's Empowerment",
       "body": [
         "We believe financial independence gives women greater confidence, strengthens families, and creates opportunities for future generations.",
@@ -216,7 +216,7 @@
       "slug": "education-student-support",
       "title": "Education & Student Support",
       "short": "Supporting deserving students with fees, scholarships, books, uniforms, and vocational education assistance.",
-      "image": "/images/focus-5.jpg",
+      "image": "/images/program-05-education-student-support.webp",
       "alt": "Education and Student Support",
       "body": [
         "We believe that every child deserves the opportunity to pursue their dreams, irrespective of their social or economic background.",
@@ -234,7 +234,7 @@
       "slug": "persons-with-disabilities",
       "title": "Empowerment of Persons with Disabilities",
       "short": "Promoting independence, accessibility, and social inclusion through mobility aids and accessible livelihoods.",
-      "image": "/images/focus-1.jpg",
+      "image": "/images/program-01-persons-with-disabilities.webp",
       "alt": "Empowerment of Persons with Disabilities",
       "body": [
         "We promote independence, accessibility, and social inclusion for persons with disabilities.",
@@ -252,7 +252,7 @@
       "slug": "healthcare-medical-assistance",
       "title": "Healthcare & Medical Assistance",
       "short": "Extending financial support to individuals and families struggling to afford essential medical treatment and emergency care.",
-      "image": "/images/focus-4.jpg",
+      "image": "/images/program-04-medical-cmrf.webp",
       "alt": "Healthcare and Medical Assistance",
       "body": [
         "We extend financial support to individuals and families struggling to afford essential medical treatment, hospital expenses, and emergency healthcare.",
@@ -268,7 +268,7 @@
       "slug": "social-welfare-community",
       "title": "Social Welfare & Community Development",
       "short": "Supporting vulnerable families, senior citizens, widows, and individuals facing difficult circumstances.",
-      "image": "/images/focus-6.jpg",
+      "image": "/images/about-volunteers.webp",
       "alt": "Social Welfare and Community Development",
       "body": [
         "We support vulnerable families, senior citizens, widows, and individuals facing difficult circumstances, helping them improve their living conditions and rebuild their lives with dignity.",
@@ -296,7 +296,7 @@
     "eyebrow": "Get Involved",
     "title": "Join Us as a Volunteer",
     "text": "Add short invitation here — whether you can spare a few hours a week or support a specific relief drive, your help strengthens our community.",
-    "image": "/images/join.jpg",
+    "image": "/images/donate-volunteers.webp",
     "alt": "Volunteers working together",
     "ctaLabel": "Learn More",
     "ctaHref": "/contact"

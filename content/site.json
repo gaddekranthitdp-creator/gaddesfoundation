@@ -37,7 +37,7 @@
           { "label": "Our Story", "href": "/about#story", "description": "How the foundation began" },
           { "label": "Mission & Vision", "href": "/about#mission", "description": "Our long-term purpose" },
           { "label": "Chairperson Message", "href": "/about#founder", "description": "A note from leadership" },
-          { "label": "Our Team", "href": "/about#team", "description": "People driving the work" }
+          { "label": "Our Core Initiatives", "href": "/about#initiatives", "description": "Six pillars of community work" }
         ]
       }
     },
@@ -364,18 +364,158 @@
   },
   "about": {
     "title": "About Us",
+    "subtitle": "Gadde’s Foundation",
+    "tagline": "Empowering Lives. Enabling Livelihoods. Building Futures.",
     "storyHeading": "Our Story",
     "story": [
-      "Add Foundation story here. Describe when and why Gaddes Foundation was established, the challenges local families faced, and how the trust grew into a structured community support centre.",
-      "Every distribution, referral letter, and assistance request is documented carefully to maintain accountability and trust."
+      "Gadde’s Foundation was born out of the compassion, generosity and unwavering commitment of Sri Gadde Rama Mohan and his wife, Smt. Gadde Anuradha, whose shared passion for serving humanity has touched the lives of thousands of families.",
+      "What began as Sri Gadde Rama Mohan’s heartfelt desire to help those in need has grown into a larger mission, strengthened by Smt. Gadde Anuradha’s commitment to women’s empowerment, education and social welfare.",
+      "Together, they share a vision of building a society where financial hardship does not determine an individual’s future and where every person has the opportunity to live with dignity, independence and hope.",
+      "Gadde’s Foundation carries forward their humanitarian values through initiatives focused on self-employment, women’s empowerment, education, healthcare, disability support and sustainable community development."
     ],
-    "mission": "Add mission statement here — to deliver timely, dignified, and transparent welfare support across disabilities, livelihoods, relief, and health.",
-    "vision": "Add vision statement here — a resilient community where every household has access to essential support, opportunity, and care.",
-    "team": [
-      { "name": "Add Trustee Name 1", "role": "Founder & Chairperson" },
-      { "name": "Add Trustee Name 2", "role": "Secretary" },
-      { "name": "Add Trustee Name 3", "role": "Program Coordinator" }
-    ]
+    "inspirationHeading": "The Inspiration Behind Our Foundation",
+    "leaders": [
+      {
+        "id": "rama-mohan",
+        "name": "Sri Gadde Rama Mohan, M.Sc.",
+        "roles": "Former Member of Parliament | MLA, Vijayawada East",
+        "heading": "A Heart for Service",
+        "intro": [
+          "Sri Gadde Rama Mohan is a senior political leader of the Telugu Desam Party (TDP), a philanthropist and a dedicated public servant with over three decades of experience in public life.",
+          "His journey has been guided by a deep sense of compassion, social responsibility and a genuine desire to uplift economically and socially disadvantaged communities."
+        ],
+        "tableHeading": "Political Journey",
+        "timeline": [
+          { "period": "1994–1999", "position": "MLA, Gannavaram" },
+          { "period": "1999–2004", "position": "Member of Parliament, Vijayawada – 13th Lok Sabha" },
+          { "period": "2014–2019", "position": "MLA, Vijayawada East" },
+          { "period": "2019–2024", "position": "Re-elected MLA, Vijayawada East" },
+          { "period": "2024–Present", "position": "Third consecutive term as MLA, Vijayawada East, and fourth term overall as an MLA" }
+        ],
+        "outro": [
+          "Beyond his political responsibilities, Sri Gadde Rama Mohan has dedicated himself to improving the lives of families facing financial hardship.",
+          "Recognising that many individuals possess the skills and determination to succeed but lack the resources to establish a livelihood, he has supported thousands of families through the distribution of auto-rickshaws, sewing machines, vending carts, food kiosks, ironing equipment, occupational tools and battery-operated tricycles.",
+          "His philanthropic efforts also extend to educational assistance, financial support for medical treatment and opportunities for economic independence.",
+          "His belief in empowering individuals to become self-reliant remains the driving force behind Gadde’s Foundation."
+        ],
+        "listHeading": "",
+        "list": []
+      },
+      {
+        "id": "anuradha",
+        "name": "Smt. Gadde Anuradha",
+        "roles": "Former Chairperson, Krishna District Zilla Parishad",
+        "heading": "A Commitment to Women and Community Empowerment",
+        "intro": [
+          "Smt. Gadde Anuradha is a public representative and community leader whose journey reflects compassion, leadership and a commitment to social development.",
+          "Unanimously elected as the Chairperson of the Krishna District Zilla Parishad in 2014, she has contributed to public life through grassroots leadership and community engagement.",
+          "Her public service has included encouraging women's advancement, promoting education and recognising the achievements of deserving students through scholarships and academic awards.",
+          "Her commitment to women's empowerment reflects the belief that financial independence gives women greater confidence, strengthens families and creates opportunities for future generations.",
+          "Alongside her husband, Sri Gadde Rama Mohan, she represents the values of compassion, equality and service that inspire Gadde’s Foundation."
+        ],
+        "tableHeading": "",
+        "timeline": [],
+        "outro": [],
+        "listHeading": "Her journey continues to inspire the Foundation’s focus on",
+        "list": [
+          "Women’s empowerment and financial independence",
+          "Education and the advancement of girls",
+          "Women-led entrepreneurship",
+          "Rural and community development",
+          "Welfare of economically disadvantaged families",
+          "Equal opportunities for women and children"
+        ]
+      }
+    ],
+    "sharedVisionHeading": "Two Hearts. One Shared Vision.",
+    "sharedVision": [
+      "The shared humanitarian values of Sri Gadde Rama Mohan and Smt. Gadde Anuradha form the heart of Gadde’s Foundation.",
+      "Their experiences in public service have brought them close to the everyday struggles of families facing poverty, unemployment, educational challenges and medical emergencies.",
+      "Their vision is to create lasting opportunities that enable individuals to overcome hardship, develop their potential and build a better future for themselves and their families.",
+      "Their shared commitment to serving humanity is the inspiration behind everything we do."
+    ],
+    "vision": "To build an inclusive, empowered and self-reliant society where every individual has the opportunity to earn with dignity, every woman has the freedom to become financially independent, and every child has access to quality education, irrespective of their social or economic background.",
+    "mission": "To uplift economically disadvantaged and marginalised communities by providing sustainable livelihood opportunities, promoting women’s empowerment, supporting education, improving access to healthcare and creating pathways towards financial independence.",
+    "initiativesHeading": "Our Core Initiatives",
+    "initiatives": [
+      {
+        "number": "01",
+        "title": "Self-Employment & Livelihood Development",
+        "description": "We empower individuals to establish their own businesses and generate sustainable income by providing essential equipment and resources.",
+        "items": [
+          "Auto-rickshaws",
+          "Street vending carts",
+          "Food kiosks and mobile food stalls",
+          "Sewing and tailoring machines",
+          "Charcoal and electric ironing boxes",
+          "Hand tools and professional toolkits",
+          "Small-scale business equipment and machinery",
+          "Occupation-specific tools for skilled workers and artisans"
+        ]
+      },
+      {
+        "number": "02",
+        "title": "Women’s Empowerment",
+        "description": "We support women in becoming financially independent and creating secure futures for their families through",
+        "items": [
+          "Women-led microenterprises",
+          "Tailoring and garment-making assistance",
+          "Home-based business opportunities",
+          "Food vending and small retail businesses",
+          "Income-generating equipment",
+          "Support for widows, single mothers and economically disadvantaged women"
+        ]
+      },
+      {
+        "number": "03",
+        "title": "Education & Student Support",
+        "description": "We believe that every child deserves the opportunity to pursue their dreams.",
+        "items": [
+          "Payment of school and college fees",
+          "Higher education assistance",
+          "Scholarships and educational financial support",
+          "Books, uniforms and learning materials",
+          "Vocational and professional education assistance"
+        ]
+      },
+      {
+        "number": "04",
+        "title": "Empowerment of Persons with Disabilities",
+        "description": "We promote independence, accessibility and social inclusion through",
+        "items": [
+          "Battery-operated tricycles",
+          "Mobility assistance and supportive equipment",
+          "Self-employment tools",
+          "Financial assistance",
+          "Accessible livelihood opportunities"
+        ]
+      },
+      {
+        "number": "05",
+        "title": "Healthcare & Medical Assistance",
+        "description": "We extend financial support to individuals and families struggling to afford essential medical treatment, hospital expenses and emergency healthcare.",
+        "items": []
+      },
+      {
+        "number": "06",
+        "title": "Social Welfare & Community Development",
+        "description": "We support vulnerable families, senior citizens, widows and individuals facing difficult circumstances, helping them improve their living conditions and rebuild their lives with dignity.",
+        "items": []
+      }
+    ],
+    "valuesHeading": "Our Core Values",
+    "values": [
+      { "title": "Compassion", "description": "Serving humanity with kindness and empathy." },
+      { "title": "Dignity", "description": "Respecting the worth and potential of every individual." },
+      { "title": "Empowerment", "description": "Creating opportunities for independence and growth." },
+      { "title": "Equality", "description": "Serving people irrespective of caste, religion, gender or economic background." },
+      { "title": "Integrity", "description": "Upholding honesty, transparency and accountability." },
+      { "title": "Sustainability", "description": "Creating lasting improvements in people's lives." }
+    ],
+    "closingQuote": "What began in one heart, strengthened by two, has become a mission to uplift thousands of families and inspire generations to come.",
+    "closingBrand": "GADDE’S FOUNDATION",
+    "closingTagline": "Rooted in Compassion. Driven by Service. Committed to Empowerment.",
+    "team": []
   },
   "gallery": [
     { "src": "/images/hero-1.jpg", "alt": "Community outreach session", "caption": "Community outreach" },
